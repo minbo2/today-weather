@@ -13,7 +13,7 @@ def get_seoul_weather():
     params = {
         "latitude": 37.5665,
         "longitude": 126.9780,
-        "current": ["temperature_2m", "relative_humidity_2m", "weather_code"],
+        "current": ["temperature_2m", "relative_humidity_2m", "weather_code", "wind_speed_10m"],
         "timezone": "Asia/Seoul"
     }
 
@@ -31,11 +31,13 @@ def get_seoul_weather():
             temp = current_weather.get("temperature_2m")
             humidity = current_weather.get("relative_humidity_2m")
             weather_code = current_weather.get("weather_code")
+            wind_speed = current_weather.get("wind_speed_10m")
 
             print("--- 📍 현재 서울 날씨 (Open-Meteo) ---")
             print(f"측정 시간: {time}")
             print(f"🌡️ 기온: {temp}°C")
             print(f"💧 습도: {humidity}%")
+            print(f"🌬️ 풍속: {wind_speed}km/h")
             print(f"☀️ 날씨 코드: {weather_code} (아래 WMO 코드 참고)")
             print("-----------------------------------------")
             
